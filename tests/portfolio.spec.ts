@@ -2131,3 +2131,97 @@ test("SYS button does not release focus after mouse pointer-up", async ({ page }
   });
   expect(stillFocused).toBe(true);
 });
+
+test("3D mode can be toggled by keyboard with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Toggle 3D mode" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("canvas[data-starfield]")).toBeVisible();
+  await expect(page.locator(".hero-visual-frame canvas[data-visible]")).toBeVisible();
+  await page.getByRole("button", { name: "Open orbit map" }).click();
+  const map = page.getByRole("dialog", { name: "Orbit map" });
+  await expect(map).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 640 });
+  const planets = map.locator("canvas");
+  await expect(planets).toHaveCount(8);
+  await expect(map.locator("canvas[data-visible]")).toHaveCount(8);
+  await expect.poll(() => planets.evaluateAll(nodes => nodes.every(node => node.clientHeight > 40))).toBe(true);
+  await map.getByRole("button", { name: /03 Projects/ }).click();
+  await expect(map).toBeHidden();
+  await expect(page).toHaveURL(/#projects$/);
+  await page.getByRole("button", { name: /Study Quest/ }).click();
+  await expect(page.locator("[data-project-detail] h3")).toHaveText("Study Quest");
+  await page.getByRole("button", { name: "Expand", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Collapse", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("canvas[data-starfield]")).toHaveCount(0);
+  await expect(page.locator('#projects [data-carousel-card][data-active="true"]')).toHaveAccessibleName(/Study Quest/);
+  await expect(page.locator("[data-project-detail] h3")).toHaveText("Study Quest");
+});
+
+test("3D mode renders without worker support", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, "Worker", { value: undefined }));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Toggle 3D mode" }).click();
+  await expect(page.locator(".hero-visual-frame canvas[data-visible]")).toBeVisible();
+  await page.getByRole("button", { name: "Toggle 3D mode" }).click();
+  await expect(page.locator(".orbit-planet")).toHaveCount(0);
+});
+
+test("3D mode retains mobile reading position while project artwork loads", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  let release!: () => void;
+  const delayed = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/ProjectModel-*.js", async route => {
+    await delayed;
+    await route.continue();
+  });
+  await page.goto("/");
+  await expect(page.locator("[data-preloader]")).toHaveCount(0);
+  const toggle = page.getByRole("button", { name: "Toggle 3D mode" });
+  try {
+    for (const selector of ["#notes .note-row h3", "#about .border-l > p"]) {
+      const text = page.locator(selector).first();
+      await text.evaluate(node => node.scrollIntoView({ block: "center", behavior: "instant" }));
+      const top = () => text.evaluate(node => node.getBoundingClientRect().top);
+      const before = await top();
+      await toggle.click();
+      await expect(page.locator(".lab-scene")).toBeAttached();
+      await expect.poll(async () => Math.abs(await top() - before)).toBeLessThan(2);
+      release();
+      await expect(page.locator(".lab-model")).toBeAttached();
+      expect(Math.abs(await top() - before)).toBeLessThan(2);
+      await toggle.click();
+      await expect.poll(async () => Math.abs(await top() - before)).toBeLessThan(2);
+    }
+  } finally { release(); }
+});
+
+test("3D mode honors a map click before Atlas loads and releases the arrival scale", async ({ page }) => {
+  let release!: () => void;
+  const delayed = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/Atlas-*.js", async route => {
+    await delayed;
+    await route.continue();
+  });
+  try {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Toggle 3D mode" }).click();
+    await page.getByRole("button", { name: "Open orbit map" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    release();
+    const map = page.getByRole("dialog", { name: "Orbit map" });
+    await expect(map).toBeVisible();
+    const home = map.getByRole("button", { name: /00 Home/ });
+    await map.getByRole("button", { name: "Close orbit map" }).press("Tab");
+    await expect(home).toBeFocused();
+    await expect(home.locator("canvas")).toHaveCSS("scale", "1.12");
+    await page.keyboard.press("Escape");
+    await expect(map).toBeHidden();
+  } finally { release(); }
+});

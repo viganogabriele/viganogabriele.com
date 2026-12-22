@@ -16,6 +16,7 @@ export interface CircularCarouselProps<T> {
   className?: string;
   previousControlLabel?: string;
   nextControlLabel?: string;
+  initialIndex?: number;
   onActiveIndexChange?: (index: number) => void;
   pauseOnHover?: boolean;
 }
@@ -44,6 +45,7 @@ export function CircularCarousel<T>({
   className = "",
   previousControlLabel = "Show previous skill group",
   nextControlLabel = "Show next skill group",
+  initialIndex = 0,
   onActiveIndexChange,
   pauseOnHover = true,
 }: CircularCarouselProps<T>) {
@@ -52,8 +54,8 @@ export function CircularCarousel<T>({
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   /** Last non-continuous values written per card — see updateCards. */
   const written = useRef<{ zIndex: number; interactive: boolean; active: boolean }[]>([]);
-  const rotation = useRef(0);
-  const activeRef = useRef(0);
+  const rotation = useRef(-initialIndex * 360 / Math.max(1, items.length));
+  const activeRef = useRef(initialIndex);
   const frameRef = useRef<number | null>(null);
   const lastFrame = useRef<number | null>(null);
   const velocity = useRef(0);
@@ -70,7 +72,7 @@ export function CircularCarousel<T>({
   /** Set by the gestures a reader performs on purpose, so the live region does
    *  not narrate the idle rotation to a screen reader every few seconds. */
   const deliberate = useRef(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [announcement, setAnnouncement] = useState("");
   const [tickerRevision, setTickerRevision] = useState(0);
   const [inView, setInView] = useState(true);
@@ -463,7 +465,7 @@ export function CircularCarousel<T>({
             ref={(element) => { cardRefs.current[index] = element; }}
             className="circular-carousel__card"
             data-carousel-card
-            data-active={index === 0 ? "true" : "false"}
+            data-active={index === activeIndex ? "true" : "false"}
             role="button"
             tabIndex={0}
             aria-label={`Bring ${getItemLabel(item, index)} to the front`}

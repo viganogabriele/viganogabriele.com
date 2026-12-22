@@ -1,0 +1,37 @@
+html:has(.orbit-map[open]) { overflow: hidden; }
+.orbit-map {
+  margin: auto;
+  width: min(94vw, 64rem);
+  max-height: 92dvh;
+  color: white;
+  border: 1px solid #9dbcff55;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: radial-gradient(ellipse at top, #192557, #080c22 60%);
+}
+.orbit-map::backdrop { background: #030611e6; }
+.orbit-map, .orbit-map * { cursor: auto !important; }
+.orbit-map button, .orbit-map button * { cursor: pointer !important; }
+.orbit-destinations {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+.orbit-destinations button {
+  padding: .5rem 0 1rem;
+  border: 1px solid transparent;
+  font-size: clamp(.85rem, 1.6vw, 1.1rem);
+}
+.orbit-destinations span { font: 11px "Space Mono", monospace; }
+.orbit-destinations [aria-current], .orbit-destinations button:hover {
+  border-color: #aac9ff55;
+  background: #879dff0f;
+}
+@media (width < 48rem) {
+  .orbit-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orbit-destinations .orbit-planet { width: min(100%, 16dvh); margin: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-destinations .orbit-planet { transition: scale .35s ease; }
+  .orbit-destinations button:is(:hover, :focus-visible) .orbit-planet { scale: 1.12; }
+}

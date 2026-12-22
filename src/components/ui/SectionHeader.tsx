@@ -1,10 +1,14 @@
+import { OrbitContext } from "../orbit/context";
 import { m, useInView } from "framer-motion";
-import { useMemo, useRef } from "react";
+import { lazy, Suspense, useContext, useMemo, useRef } from "react";
 import { ease } from "../../lib/motion";
 import { useMotionProfile } from "../../hooks/useMotionProfile";
 
+const Planet = lazy(() => import("../orbit/Planet"));
+
 export function SectionHeader({ index, title, subtitle }: { index: string; title: string; subtitle?: string }) {
   const { level } = useMotionProfile();
+  const spatial = useContext(OrbitContext);
   const disableMotion = level === "static";
   const ref = useRef<HTMLDivElement>(null);
   // useInView + concrete `animate` targets: the reveal path that actually fires
@@ -22,7 +26,8 @@ export function SectionHeader({ index, title, subtitle }: { index: string; title
   const wordShown = { opacity: 1, y: 0, filter: "blur(0px)" };
 
   return (
-    <div ref={ref} className="mb-12 md:mb-16">
+    <div ref={ref} className="section-heading mb-12 md:mb-16">
+      {spatial && <Suspense fallback={<div className="orbit-planet" aria-hidden="true" />}><Planet index={parseInt(index, 10)} /></Suspense>}
       <m.div
         className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500"
         initial={{ opacity: 0, y: 10 }}

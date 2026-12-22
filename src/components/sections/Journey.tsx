@@ -98,7 +98,12 @@ export function Journey() {
     };
     measure();
     const observer = new ResizeObserver(measure);
-    if (railRef.current) observer.observe(railRef.current);
+    if (railRef.current) {
+      observer.observe(railRef.current);
+      // A section above the rail can grow without resizing the rail itself.
+      const main = railRef.current.closest("main");
+      if (main) observer.observe(main);
+    }
     const removeResizeListener = onViewportWidthChange(() => {
       viewportHeight = window.innerHeight;
       measure();
