@@ -10,10 +10,11 @@ import { BorderGlow } from "../motion/BorderGlow";
 import { Magnetic } from "../motion/Magnetic";
 import { AdaptiveHeroObject } from "../ui/AdaptiveHeroObject";
 
+const Planet = lazy(() => import("../orbit/Planet"));
 const loadParticleText = () => import("../motion/ParticleText").then((module) => ({ default: module.ParticleText }));
 const ParticleText = lazy(loadParticleText);
 
-export function Hero({ systemActive, onToggleSystem }: { systemActive: boolean; onToggleSystem: () => void }) {
+export function Hero({ spatial, systemActive, onToggleSystem }: { spatial: boolean; systemActive: boolean; onToggleSystem: () => void }) {
   const { level, isCompact, saveData, canUsePointerEffects, prefersReducedMotion: reduced } = useMotionProfile();
   // Arm the canvas on the first explicit SYS interaction and keep it mounted
   // afterwards so leaving the mode can dissolve the particles over the real
@@ -142,11 +143,11 @@ export function Hero({ systemActive, onToggleSystem }: { systemActive: boolean; 
           transition={{ delay: 0.34, duration: 0.75, ease: ease.cinematic }}
           className="hero-visual-frame relative mx-auto hidden w-full max-w-[26.5rem] sm:block sm:aspect-[5/6] sm:min-h-[20rem] lg:aspect-[4/5] lg:min-h-[27rem]"
         >
-          <BorderGlow className="h-full w-full" backgroundColor="#080b16" glowRadius={46} glowIntensity={1.65} fillOpacity={0.44} animated={portraitSweep}>
+          {spatial ? <Suspense fallback={null}><Planet index={0} /></Suspense> : <BorderGlow className="h-full w-full" backgroundColor="#080b16" glowRadius={46} glowIntensity={1.65} fillOpacity={0.44} animated={portraitSweep}>
             <div className="relative h-full w-full overflow-hidden">
               <AdaptiveHeroObject systemActive={systemActive} onToggleSystem={onToggleSystem} />
             </div>
-          </BorderGlow>
+          </BorderGlow>}
         </m.div>
       </div>
 

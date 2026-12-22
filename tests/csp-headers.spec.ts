@@ -60,6 +60,19 @@ test.describe("production security headers", () => {
     });
   }
 
+  test("3D mode loads its worker only on demand under production headers", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("[data-preloader]")).toHaveCount(0);
+    expect(page.workers()).toHaveLength(0);
+    const worker = page.waitForEvent("worker", worker => worker.url().includes("sphere.worker"));
+    await page.getByRole("button", { name: "Toggle 3D mode" }).click();
+    await worker;
+    await expect(page.locator(".hero-visual-frame canvas[data-visible]")).toBeVisible();
+    expect(page.workers()).toHaveLength(1);
+    await page.getByRole("button", { name: "Toggle 3D mode" }).click();
+    await expect.poll(() => page.workers().length).toBe(0);
+  });
+
   test("each direct route preloads only its own page module", async ({ request }) => {
     for (const [path, pageModule] of [
       ["/", null], ["/cv", "CvPage"], ["/notes/vpn-off-by-default", "NotePage"], ["/unknown", "NotFoundPage"],

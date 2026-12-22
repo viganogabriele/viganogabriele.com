@@ -2131,3 +2131,41 @@ test("SYS button does not release focus after mouse pointer-up", async ({ page }
   });
   expect(stillFocused).toBe(true);
 });
+
+test("3D mode can be toggled by keyboard with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Toggle 3D mode" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("canvas[data-starfield]")).toBeVisible();
+  await expect(page.locator(".hero-visual-frame canvas[data-visible]")).toBeVisible();
+  await page.getByRole("button", { name: "Open orbit map" }).click();
+  const map = page.getByRole("dialog", { name: "Orbit map" });
+  await expect(map).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 640 });
+  const planets = map.locator("canvas");
+  await expect(planets).toHaveCount(8);
+  await expect(map.locator("canvas[data-visible]")).toHaveCount(8);
+  await expect.poll(() => planets.evaluateAll(nodes => nodes.every(node => node.clientHeight > 40))).toBe(true);
+  await map.getByRole("button", { name: /03 Projects/ }).click();
+  await expect(map).toBeHidden();
+  await expect(page).toHaveURL(/#projects$/);
+  await page.getByRole("button", { name: /Study Quest/ }).click();
+  await expect(page.locator("[data-project-detail] h3")).toHaveText("Study Quest");
+  await page.getByRole("button", { name: "Expand", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Collapse", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("canvas[data-starfield]")).toHaveCount(0);
+});
+
+test("3D mode renders without worker support", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, "Worker", { value: undefined }));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Toggle 3D mode" }).click();
+  await expect(page.locator(".hero-visual-frame canvas[data-visible]")).toBeVisible();
+  await page.getByRole("button", { name: "Toggle 3D mode" }).click();
+  await expect(page.locator(".orbit-planet")).toHaveCount(0);
+});
