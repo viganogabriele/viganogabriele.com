@@ -110,10 +110,10 @@ export default function Planet({ index, compact = false }: { index: number; comp
     let sphere: ReturnType<typeof makeSphere> | undefined;
     let frame = 0, previous = 0, phase = index, pitch = 0, aim = 0, turn = 0, target = 0;
     let visible = false;
-    let paused = false;
+    let paused = animated && !!document.querySelector(".orbit-map[open]");
     let requestedWidth = 0, requestedHeight = 0;
     function onDialogToggle(event: Event) {
-      if (!(event.target instanceof HTMLDialogElement)) return;
+      if (!(event.target instanceof HTMLDialogElement) || !event.target.matches(".orbit-map")) return;
       paused = event.target.open;
       cancelAnimationFrame(frame);
       if (!paused && visible && sphere) frame = requestAnimationFrame(draw);

@@ -1,26 +1,12 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Layers3 } from "lucide-react";
 import { useInView } from "framer-motion";
 import { projects } from "../../data/projects";
 import "./project-lab.css";
 
-function Model({ selected }: { selected: number }) {
-  switch (selected) {
-    case 0:
-      return <>{["01","02","03","04"].map(slot =>
-        <div className="rack" key={slot}><span>{slot}</span><i /><i /><i /><b /></div>)}</>;
-    case 1:
-      return <>{["</>", "GV", "✦"].map(mark =>
-        <div className="window-pane" key={mark}><b>• • •</b>{mark}</div>)}</>;
-    case 2:
-      return <>{["01", "02", "03"].map((n, i) =>
-        <div className="quest" key={n}><b>LEVEL {n}</b><strong>{["✦", "✧", "★"][i]}</strong><i /></div>)}</>;
-    default:
-      return <>{Array.from({ length: 5 }, (_, i) =>
-        <div className="node-arm" key={i} style={{ rotate: (i * 72) + "deg" }}><i /><i /><i /></div>)}
-        <div className="node-center">PN</div></>;
-  }
-}
+// Keep the responsive list and controls in flow while the artwork loads.
+// The fixed-height scene reserves the same space before and after Suspense.
+const Model = lazy(() => import("./ProjectModel"));
 
 export default function ProjectLab({ selected, select }: { selected: number; select: (i: number) => void }) {
   const [expanded, setExpanded] = useState(false);
@@ -35,7 +21,7 @@ export default function ProjectLab({ selected, select }: { selected: number; sel
     </div>
     <div ref={stage} className="lab-stage" data-visible={visible}>
       <div className="lab-scene" data-expanded={expanded} key={selected} aria-hidden="true">
-        <div className="lab-model"><Model selected={selected} /></div>
+        <Suspense fallback={null}><div className="lab-model"><Model selected={selected} /></div></Suspense>
       </div>
       <div className="lab-controls">
         <span>{project.buildMeta}</span>

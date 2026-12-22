@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./map.css";
 import { X } from "lucide-react";
 import { useMotionProfile } from "../../hooks/useMotionProfile";
@@ -56,8 +56,13 @@ function Starfield() {
   return <canvas data-starfield ref={ref} aria-hidden="true" className="orbit-sky" />;
 }
 
-export default function Atlas({ dialog, onNavigate }: { dialog: RefObject<HTMLDialogElement | null>; onNavigate: (target: string) => void }) {
+export default function Atlas({ open, onClose, onNavigate }: { open: boolean; onClose: () => void; onNavigate: (target: string) => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(0);
+  // A click can precede this lazy module. Honor it once the dialog mounts.
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+  }, [open]);
   // The location indicator is only read in the map. Avoid measuring all
   // eight section bounds on every scroll while the dialog is closed.
   function locate() {
@@ -68,7 +73,7 @@ export default function Atlas({ dialog, onNavigate }: { dialog: RefObject<HTMLDi
   }
   return <>
     <Starfield />
-    <dialog onToggle={locate} ref={dialog} className="orbit-map" aria-labelledby="orbit-title">
+    <dialog onClose={onClose} onToggle={locate} ref={dialog} className="orbit-map" aria-labelledby="orbit-title">
       <div className="flex items-center justify-between border-b border-white/15 pb-4">
         <h2 id="orbit-title" className="text-2xl tracking-tight">Orbit map</h2>
         <button className="grid size-11 place-items-center border border-white/20" aria-label="Close orbit map" onClick={() => dialog.current?.close()}><X size={18} /></button>

@@ -32,15 +32,32 @@ export const HomePage = memo(function HomePage() {
   const { active: systemActive, transitionId: systemTransitionId, toggle: toggleSystem, webkitSafeMode, laserEnabled } = useSystemMode();
   const [spatial, setSpatial] = useState(orbitEnabled);
   const readingPosition = useRef<{ element: HTMLElement; top: number } | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [mapOpen, setMapOpen] = useState(false);
   useRouteReady();
 
   const toggleSpatial = () => {
+    const line = innerHeight * .42;
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section, main footer"));
-    const element = sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * .42);
-    if (element && element.id !== "top") {
+    const section = sections.findLast(node => node.getBoundingClientRect().top <= line);
+    if (section && section.id !== "top") {
+      // Mobile planets push the heading and text down inside the section.
+      // Anchor to the closest stable text, skipping cards replaced on toggle.
+      let element = section;
+      let distance = Infinity;
+      for (const node of section.querySelectorAll<HTMLElement>("h2, h3, p, li, [data-scroll-anchor]")) {
+        if (node.closest("[data-carousel-card]")) continue;
+        const rect = node.getBoundingClientRect();
+        if (!rect.height) continue;
+        const gap = Math.max(0, rect.top - line, line - rect.bottom);
+        if (gap < distance) {
+          distance = gap;
+          element = node;
+        }
+        if (!gap) break;
+      }
       readingPosition.current = { element, top: element.getBoundingClientRect().top };
     }
+    setMapOpen(false);
     orbitEnabled = !spatial;
     setSpatial(orbitEnabled);
   };
@@ -74,9 +91,9 @@ export const HomePage = memo(function HomePage() {
       <PageMeta metadata={homeMetadata} />
       <JsonLd id="website-person" data={websitePersonJsonLd} />
       <ScrollBar />
-      <Navbar openAtlas={() => dialog.current?.showModal()} spatial={spatial} toggleSpatial={toggleSpatial} onNavigate={scrollToSection} systemActive={systemActive} onToggleSystem={toggleSystem} />
+      <Navbar openAtlas={() => setMapOpen(true)} spatial={spatial} toggleSpatial={toggleSpatial} onNavigate={scrollToSection} systemActive={systemActive} onToggleSystem={toggleSystem} />
       <SystemModeOverlay active={systemActive} transitionId={systemTransitionId} safeMode={webkitSafeMode} laserEnabled={laserEnabled} />
-      {spatial && <Suspense fallback={null}><Atlas dialog={dialog} onNavigate={scrollToSection} /></Suspense>}
+      {spatial && <Suspense fallback={null}><Atlas open={mapOpen} onClose={() => setMapOpen(false)} onNavigate={scrollToSection} /></Suspense>}
       <main id="main-content" className={spatial ? "spatial" : undefined}>
         <Hero spatial={spatial} systemActive={systemActive} onToggleSystem={toggleSystem} />
         <OrbitContext.Provider value={spatial}>

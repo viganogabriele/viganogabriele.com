@@ -7,10 +7,8 @@ import { useMotionProfile } from "../../hooks/useMotionProfile";
 import { BorderGlow } from "../motion/BorderGlow";
 import type { CircularCarouselProps } from "../ui/CircularCarousel";
 import { SectionHeader } from "../ui/SectionHeader";
-
 import { OrbitContext } from "../orbit/context";
-
-const ProjectLab = lazy(() => import("../orbit/ProjectLab"));
+import ProjectLab from "../orbit/ProjectLab";
 
 type ProjectItem = typeof projects[number];
 
@@ -93,7 +91,7 @@ export function Projects() {
   return (
     <section id="projects" className="relative mx-auto mt-24 sm:mt-36 max-w-7xl px-5 sm:px-8 lg:mt-48 lg:px-10">
       <SectionHeader index={projectsSection.index} title={projectsSection.title} />
-      {spatial ? <Suspense fallback={<div className="min-h-96" />}><ProjectLab selected={activeIndex} select={setActiveIndex} /></Suspense> : <div className="mt-7 border border-white/[0.1] bg-surface/80">
+      {spatial ? <ProjectLab selected={activeIndex} select={setActiveIndex} /> : <div className="mt-7 border border-white/[0.1] bg-surface/80">
         <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500">
           <span>Browse / selected work</span>
           <span className="text-accent">Select a card</span>
@@ -101,6 +99,7 @@ export function Projects() {
         <Suspense fallback={<div className="circular-carousel project-carousel" aria-hidden="true"><div className="circular-carousel__stage" /><div className="circular-carousel__controls" style={{ height: "2.75rem" }} /></div>}>
           <CircularCarousel
             items={projects}
+            initialIndex={activeIndex}
             ariaLabel="Selected projects"
             getItemLabel={(project) => `${project.title.replace("\n", " ")} project`}
             renderCard={(project, _index, active) => <ProjectCard project={project} active={active} />}
