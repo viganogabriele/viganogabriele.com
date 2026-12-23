@@ -112,7 +112,10 @@ export function CircularCarousel<T>({
       // Keep the front card on the text-rendering plane. It still reads as the
       // closest card because every other card moves back into negative Z, but
       // avoids the soft rasterisation some browsers apply to positive-Z text.
-      const z = (frontness - 1) * depth;
+      // The second term matters once neighbours sit closer than 90 degrees: they
+      // are still turned by rotateY, and without it their near edge crossed the
+      // front card's plane and painted over it.
+      const z = Math.min((frontness - 1) * depth, -Math.abs(Math.sin(radians)) * depth / 2);
       const scale = (compact ? 0.78 : 0.84) + frontness * (compact ? 0.22 : 0.16);
       // Past the side position (frontness 0.5) a card sits behind a neighbour,
       // and its type showed through once a ring held more than four. Fade it
