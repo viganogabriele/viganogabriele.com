@@ -8,5 +8,5 @@ export const profile = {
   linkedIn: "https://linkedin.com/in/viganogabriele",
   location: "Milan, Italy",
   education: "Computer Engineering, Politecnico di Milano",
-  currentRole: "Board Member & Treasurer at PoliNetwork",
+  currentRole: "Events & Partnerships Lead · Product & Operations at PoliNetwork",
 } as const;

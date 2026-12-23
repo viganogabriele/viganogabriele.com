@@ -114,7 +114,11 @@ export function CircularCarousel<T>({
       // avoids the soft rasterisation some browsers apply to positive-Z text.
       const z = (frontness - 1) * depth;
       const scale = (compact ? 0.78 : 0.84) + frontness * (compact ? 0.22 : 0.16);
-      const opacity = (compact ? 0.18 : 0.28) + frontness * (compact ? 0.82 : 0.72);
+      // Past the side position (frontness 0.5) a card sits behind a neighbour,
+      // and its type showed through once a ring held more than four. Fade it
+      // out there; the front card and its two neighbours are unaffected.
+      const backFade = Math.min(1, Math.max(0, (frontness - 0.35) / 0.15));
+      const opacity = ((compact ? 0.18 : 0.28) + frontness * (compact ? 0.82 : 0.72)) * backFade;
       const rotateY = -Math.sin(radians) * 20;
       card.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), -50%, ${z.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       card.style.opacity = opacity.toFixed(3);
@@ -125,7 +129,7 @@ export function CircularCarousel<T>({
       // card's whole subtree sixty times a second for nothing, and an attribute
       // write cannot be coalesced by the browser the way a transform can.
       const zIndex = index === selected ? 1000 : Math.round(frontness * 100) + (angle > 0 ? 1 : 0);
-      const interactive = frontness >= 0.1;
+      const interactive = frontness > 0.35;
       const active = index === selected;
       const previous = written.current[index];
       if (!previous || previous.zIndex !== zIndex) card.style.zIndex = String(zIndex);

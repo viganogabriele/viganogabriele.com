@@ -1,4 +1,4 @@
-import { Code2, GraduationCap, Network, Server } from "lucide-react";
+import { Code2, GraduationCap, Landmark, Network, Server } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export interface TimelineItem {
@@ -20,19 +20,26 @@ export const timelineItems: TimelineItem[] = [
     current: true,
   },
   {
+    year: "11/2024 – PRESENT",
+    title: "PoliNetwork",
+    subtitle: "Events & Partnerships Lead · Product & Operations",
+    description: "Volunteer work. Events were the way in, with a freshman meetup I organised alone in my first week. Product came after: the website first, then the dashboard and the tools around it.",
+    icon: Network,
+    current: true,
+  },
+  {
+    year: "11/2024 – 11/2026",
+    title: "PoliNetwork, board of directors",
+    subtitle: "Elected board member & treasurer",
+    description: "The members' assembly elected me two months into my first year, when most of the board were master's students with years in the network behind them. I prepared the budget, handled the dues and chaired the assembly until my term ended.",
+    icon: Landmark,
+  },
+  {
     year: "09/2024 – PRESENT",
     title: "Politecnico di Milano",
     subtitle: "B.Sc. Computer engineering",
     description: "The coursework is C and systems. Everything past that I've picked up because something already running needed it.",
     icon: Code2,
-    current: true,
-  },
-  {
-    year: "08/2024 – PRESENT",
-    title: "PoliNetwork",
-    subtitle: "Board member & treasurer",
-    description: "The members' assembly elected me in November of my first year, when most of the board were master's students with years in the network behind them.",
-    icon: Network,
     current: true,
   },
   {

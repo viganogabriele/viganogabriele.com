@@ -11,23 +11,23 @@ export interface SectionHeaderCopy {
 export const aboutSection = {
   header: {
     index: "01 / ABOUT",
-    title: "I learn it\nby running it.",
+    title: "If it can be better,\nI fix it.",
   } satisfies SectionHeaderCopy,
   body:
-    "I keep 16TB of storage alive for six people who would notice inside an hour if it stopped. I write the specs and the bug reports for a student network of 500+ group chats, one per course and programme across a 45,000-student university. My desktop is Arch and Hyprland, picked against the default on purpose.",
+    "I run product and operations at PoliNetwork, the independent student network behind 500+ Telegram and WhatsApp groups that tens of thousands of Politecnico di Milano students use every year. I decide what to build and how it should work. Developers and AI agents write the code, and I test it until it's right. When there's nobody to do the job, I build the team that does.",
   curiosity: {
     label: "Current curiosity",
-    text: "Coding agents that run somewhere other than my laptop. Claude Code and Codex live on a VPS I reach over Tailscale; they open the pull requests, I review the previews.",
+    text: "Giving AI agents the right context. My second brain is a git repository of notes with an index that tells any agent which files to open for the task at hand, and which ones to leave closed.",
   },
   stats: [
-    { value: "16TB", label: "of RAIDZ1 storage I keep alive for 6 people" },
-    { value: "500+", label: "group chats in the network whose product I own" },
-    { value: "1,000", label: "people at the freshman event I organised" },
+    { value: "500+", label: "group chats in the network I run product for" },
+    { value: "80+", label: "merged PRs there, built with AI agents" },
+    { value: "1,800+", label: "sign-ups for the 2026 freshman welcome" },
     { value: "Education", label: "Computer Engineering at Politecnico di Milano", link: "https://www.polimi.it/en" },
   ] as Array<{ value: string; label: string; link?: string }>,
   principles: [
     "A rebuild that grows while it rebuilds never ships.",
-    "The safest service is the one that isn't listening.",
+    "AI reads, code counts, humans decide.",
     "Verifying the output is the job.",
   ],
 };
@@ -52,7 +52,7 @@ export const techStackSection = {
 export const journeySection = {
   index: "05 / SYSTEM TRACE",
   title: "The trace, in order.",
-  subtitle: "Four threads, three of them still open.",
+  subtitle: "Five threads, three of them still open.",
 } satisfies SectionHeaderCopy;
 
 export const notesSection = {
@@ -68,7 +68,7 @@ export const certificationsSection = {
 };
 
 export const heroCopy = {
-  summary: "I run my own infrastructure, and the product for 500+ student group chats.",
+  summary: "I decide what's worth building for 500+ student group chats, and ship it with developers and AI agents.",
   portraitLabel: { idle: "PORTRAIT · ENTER SYS", active: "SYS PORTRAIT · TAP TO EXIT" },
 };
 
