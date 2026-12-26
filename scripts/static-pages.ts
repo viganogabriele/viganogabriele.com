@@ -111,7 +111,7 @@ function homeBody() {
   const work = projects.map((project) => [
     `<article><h3>${escapeHtml(project.title.replace(/\n/g, " "))}</h3>`,
     `<p>${escapeHtml(project.description)}</p>`,
-    project.link ? `<a href="${escapeHtml(project.link)}">View project</a>` : "",
+    ...project.links.map((link) => `<p><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></p>`),
     "</article>",
   ].join("")).join("");
   const articles = notes.map((note) => `<li><a href="${pageUrl(`/notes/${note.slug}`)}">${escapeHtml(note.title)}</a><p>${escapeHtml(note.preview)}</p></li>`).join("");

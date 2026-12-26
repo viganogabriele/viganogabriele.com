@@ -6,23 +6,23 @@ export interface ToolGroup {
 
 export const toolGroups: ToolGroup[] = [
   {
-    label: "Code & markup",
-    description: "C from the coursework, HTML and CSS from building things with them. JavaScript is what I'm adding now.",
-    tools: ["C", "HTML", "CSS", "JavaScript (in progress)"],
+    label: "Product & design",
+    description: "I write product requirements, review layouts in Figma and test each feature against the original brief.",
+    tools: ["PRDs & roadmaps", "UX & information architecture", "Figma", "QA"],
   },
   {
-    label: "Infrastructure & self-hosting",
-    description: "Two machines at home plus a cloud VPS, tied together over Tailscale. Six people keep their data on the storage, so downtime is a family problem.",
-    tools: ["Linux", "Proxmox", "TrueNAS / ZFS", "WireGuard"],
+    label: "AI agents",
+    description: "I give each agent a small task, the relevant project notes and a way to check its work.",
+    tools: ["Claude Code", "Codex", "Antigravity", "MCP & agent skills"],
   },
   {
-    label: "Product & collaboration",
-    description: "Every design output for the rebuild gets reviewed and edited by me directly in Figma. The rest is where specs, budgets and assets get made.",
-    tools: ["Figma", "Notion", "Excel", "Photoshop"],
+    label: "Code & infrastructure",
+    description: "I learned C at university, HTML and CSS through web projects, and Linux by running my own servers.",
+    tools: ["C, HTML, CSS", "Git & GitHub", "Linux, Proxmox", "TrueNAS, WireGuard"],
   },
   {
-    label: "AI-assisted workflows",
-    description: "I pay for and use all three assistants; prompt design is the practice around them. Mostly they act as a tutor that explains and refactors, not a vending machine for code.",
-    tools: ["Claude Code", "Codex", "Gemini", "Prompt design"],
+    label: "People",
+    description: "I interviewed more than 40 volunteers in Italian and English and chaired meetings of around 50 members.",
+    tools: ["Recruiting & interviews", "Coaching team leads", "Chairing assemblies", "Public speaking"],
   },
 ];

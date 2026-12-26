@@ -1,4 +1,4 @@
-import { Bot, Code2, PanelsTopLeft, Server } from "lucide-react";
+import { Bot, Code2, PanelsTopLeft, Users } from "lucide-react";
 import { useInView } from "framer-motion";
 import { lazy, Suspense, useRef, type ComponentType } from "react";
 import { toolGroups } from "../../data/techStack";
@@ -21,7 +21,7 @@ const CircularCarousel = lazy(() =>
   })),
 );
 
-const groupIcons = [Code2, Server, PanelsTopLeft, Bot];
+const groupIcons = [PanelsTopLeft, Bot, Code2, Users];
 
 function ToolGroupCard({ group, index, active }: { group: ToolGroupType; index: number; active: boolean }) {
   const Icon = groupIcons[index] ?? Code2;

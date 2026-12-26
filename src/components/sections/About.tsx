@@ -47,7 +47,7 @@ export function About() {
               className="proof-stat flex min-h-36 flex-col border-b border-white/[0.07] px-4 py-6 odd:border-r [&:nth-last-child(-n+2)]:border-b-0 lg:border-b-0 lg:[&:not(:last-child)]:border-r"
             >
               {/* A value the counter can't count isn't a measurement, and
-                  setting one in the same accent display size as 16TB and 1,000
+                  setting one in the same accent display size as 500+ and 1,800+
                   read as a number that had failed to render. Word values take
                   the bone weight instead, so the row scans as three metrics and
                   one attribution rather than four metrics with a broken one. */}

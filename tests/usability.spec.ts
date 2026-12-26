@@ -74,7 +74,7 @@ test("manual carousel selection stays paused and rotation can be resumed", async
   await page.mouse.move(0, 0);
   await page.locator("main").evaluate((el) => { el.tabIndex = -1; el.focus({ preventScroll: true }); });
   const card = carousel.locator('[data-carousel-card][data-active="true"]');
-  await expect(card).toHaveAttribute("aria-label", /Interactive Portfolio/);
+  await expect(card).toHaveAttribute("aria-label", /polinetwork\.org Rebuild/);
   // Wait for the selected card to face forward; WebKit can deliver the
   // animation frames late under load even after a fixed 800ms sleep.
   await expect.poll(() => card.evaluate((el) => el.style.transform.includes("rotateY(0deg)"))).toBe(true);
@@ -147,7 +147,7 @@ test("printing the home page before scrolling shows the final statistics", async
   await ready(page);
   await page.emulateMedia({ media: "print" });
   const values = page.locator(".proof-stat > p:first-child");
-  await expect(values).toHaveText(["16TB", "500+", "1,000", "Education"], { useInnerText: true });
+  await expect(values).toHaveText(["500+", "80+", "1,800+", "Education"], { useInnerText: true });
   // innerText also counts clipped sr-only text, so check the printed copy is laid out for real.
   const printed = values.locator(":scope > span > span:not([aria-hidden])");
   await expect(printed).toHaveCount(3);
