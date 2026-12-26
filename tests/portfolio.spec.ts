@@ -608,7 +608,7 @@ test("home identity metadata and favicon are exact", async ({ page }) => {
   await expect(page).toHaveTitle("Gabriele Viganò");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Gabriele Viganò");
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Gabriele Viganò");
-  const description = "Product and operations at PoliNetwork, the independent student network of 500+ group chats. Computer Engineering student in Milan, shipping with developers and AI agents.";
+  const description = "I lead events and partnerships at PoliNetwork, build tools with developers and AI agents, and study Computer Engineering at Politecnico di Milano.";
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
     await expect(page.locator(selector)).toHaveAttribute("content", description);
   }
@@ -634,7 +634,7 @@ test("home serves current profile, projects and note links without JavaScript", 
     const home = page.locator('[data-prerendered="home"]');
     await expect(home.getByRole("heading", { level: 1 })).toHaveText("Gabriele Viganò");
     await expect(home).toContainText("Events & Partnerships Lead · Product & Operations at PoliNetwork");
-    await expect(home).toContainText("My second brain is a git repository");
+    await expect(home).toContainText("I keep my project notes in Git");
     await expect(home.getByRole("heading", { level: 3 })).toHaveText(["Admin Dashboard", "polinetwork.org Rebuild", "Brain App & Second Brain", "Quadra", "vigab.cc", "Three Hackathons", "Homelab & Remote Dev"]);
     await expect(home.locator('a[href*="/notes/"]')).toHaveCount(4);
     const noteLink = home.locator('a[href*="/notes/"]').first();
@@ -671,7 +671,7 @@ test("built route shells expose crawler-safe metadata, canonical URLs, and true 
       expect(html).toContain('content="https://www.viganogabriele.com/og-cover.jpg"');
       expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
       if (route.path === "/") {
-        expect(html).toContain('content="Product and operations at PoliNetwork, the independent student network of 500+ group chats. Computer Engineering student in Milan, shipping with developers and AI agents."');
+        expect(html).toContain('content="I lead events and partnerships at PoliNetwork, build tools with developers and AI agents, and study Computer Engineering at Politecnico di Milano."');
         expect(html).toContain('<main data-prerendered="home">');
       } else {
         expect(html).not.toContain('data-prerendered="home"');

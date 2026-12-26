@@ -7,13 +7,13 @@ export const site = {
   locale: "en_US",
   language: "en",
   title: "Gabriele Viganò",
-  description: "Product and operations at PoliNetwork, the independent student network of 500+ group chats. Computer Engineering student in Milan, shipping with developers and AI agents.",
+  description: "I lead events and partnerships at PoliNetwork, build tools with developers and AI agents, and study Computer Engineering at Politecnico di Milano.",
   socialImage: {
     path: "/og-cover.jpg",
     width: 1200,
     height: 630,
     type: "image/jpeg",
-    alt: "Gabriele Viganò · product and operations, shipped with developers and AI agents.",
+    alt: "Gabriele Viganò · Product and operations in Milan · Working with developers and AI agents.",
   },
 } as const;
 

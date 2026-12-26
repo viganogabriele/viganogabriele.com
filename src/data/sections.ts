@@ -11,22 +11,22 @@ export interface SectionHeaderCopy {
 export const aboutSection = {
   header: {
     index: "01 / ABOUT",
-    title: "If it can be better,\nI fix it.",
+    title: "It started with\na meetup.",
   } satisfies SectionHeaderCopy,
   body:
-    "I run product and operations at PoliNetwork, the independent student network behind 500+ Telegram and WhatsApp groups that tens of thousands of Politecnico di Milano students use every year. I decide what to build and how it should work. Developers and AI agents write the code, and I test it until it's right. When there's nobody to do the job, I build the team that does.",
+    "On my second day at Politecnico di Milano, I asked if I could organise a meetup for first-year students. Around 150 to 200 people showed up. Today I lead events and partnerships at PoliNetwork, an independent student network. I also work on the tools our volunteers use to manage memberships, track dues and keep hundreds of group chats organised.",
   curiosity: {
     label: "Current curiosity",
-    text: "Giving AI agents the right context. My second brain is a git repository of notes with an index that tells any agent which files to open for the task at hand, and which ones to leave closed.",
+    text: "How much context does a coding agent need? I keep my project notes in Git and use an index to point each agent to the files it needs for a task.",
   },
   stats: [
-    { value: "500+", label: "group chats in the network I run product for" },
-    { value: "80+", label: "merged PRs there, built with AI agents" },
-    { value: "1,800+", label: "sign-ups for the 2026 freshman welcome" },
+    { value: "500+", label: "Telegram and WhatsApp groups at PoliNetwork" },
+    { value: "80+", label: "AI-assisted pull requests merged at PoliNetwork" },
+    { value: "1,800+", label: "sign-ups for our 2026 welcome event" },
     { value: "Education", label: "Computer Engineering at Politecnico di Milano", link: "https://www.polimi.it/en" },
   ] as Array<{ value: string; label: string; link?: string }>,
   principles: [
-    "A rebuild that grows while it rebuilds never ships.",
+    "Keep the scope fixed until launch.",
     "AI reads, code counts, humans decide.",
     "Verifying the output is the job.",
   ],
@@ -35,47 +35,47 @@ export const aboutSection = {
 export const expertiseSection = {
   index: "02 / CAPABILITIES",
   title: "What I'm responsible for.",
-  subtitle: "Five things I own, and the decisions that came with them.",
+  subtitle: "How I work across product, design and operations.",
 } satisfies SectionHeaderCopy;
 
 export const projectsSection = {
   index: "03 / SELECTED WORK",
-  title: "What I've built so far.",
+  title: "Projects I've worked on.",
 } satisfies SectionHeaderCopy;
 
 export const techStackSection = {
   index: "04 / TOOLKIT",
-  title: "The workshop bench.",
-  subtitle: "If it's on this list, I can defend it in an interview.",
+  title: "Tools and skills.",
+  subtitle: "What I use and where I learned it.",
 } satisfies SectionHeaderCopy;
 
 export const journeySection = {
   index: "05 / SYSTEM TRACE",
-  title: "The trace, in order.",
-  subtitle: "Five threads, three of them still open.",
+  title: "How I got here.",
+  subtitle: "From tutoring in Modena to leading teams in Milan.",
 } satisfies SectionHeaderCopy;
 
 export const notesSection = {
   index: "06 / FIELD NOTES",
   title: "Notes from the build.",
-  subtitle: "Four decisions I made and why, written short.",
+  subtitle: "Four decisions and what I learned from them.",
 } satisfies SectionHeaderCopy;
 
 export const certificationsSection = {
   index: "07 / Recognition",
-  title: "Credentials, lightly held.",
-  subtitle: "Worth listing, not worth leading with. The work above is the evidence.",
+  title: "Certifications.",
+  subtitle: "Two courses on leading teams and speaking in public.",
 };
 
 export const heroCopy = {
-  summary: "I decide what's worth building for 500+ student group chats, and ship it with developers and AI agents.",
+  summary: "I decide what's worth building at PoliNetwork, then work with developers and AI agents to ship it.",
   portraitLabel: { idle: "PORTRAIT · ENTER SYS", active: "SYS PORTRAIT · TAP TO EXIT" },
 };
 
 export const cvPageCopy = {
   eyebrow: "Document / CV",
   title: "Curriculum\nVitae.",
-  summary: "One page, because a CV has to be one page. The detail it had to cut is on the rest of this site.",
+  summary: "A one-page overview of my education and experience. For more on my projects, see Selected Work on the homepage.",
 };
 
 export const footerCopy = {
