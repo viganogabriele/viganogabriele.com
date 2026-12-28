@@ -75,9 +75,15 @@ test("manual carousel selection stays paused and rotation can be resumed", async
   await page.locator("main").evaluate((el) => { el.tabIndex = -1; el.focus({ preventScroll: true }); });
   const card = carousel.locator('[data-carousel-card][data-active="true"]');
   await expect(card).toHaveAttribute("aria-label", /polinetwork\.org Rebuild/);
-  // Wait for the selected card to face forward; WebKit can deliver the
-  // animation frames late under load even after a fixed 800ms sleep.
-  await expect.poll(() => card.evaluate((el) => el.style.transform.includes("rotateY(0deg)"))).toBe(true);
+  // Wait for the selected card to finish settling; WebKit can deliver animation
+  // frames late under load, and rotateY rounds to 0deg slightly before the
+  // horizontal translate reaches 0px.
+  await expect.poll(() =>
+    card.evaluate((el) =>
+      el.style.transform.includes("rotateY(0deg)") &&
+      !/calc\(-50% [+-] -?(?:0\.\d*[1-9]|[1-9])/.test(el.style.transform),
+    ),
+  ).toBe(true);
   const transform = await card.evaluate((el) => el.style.transform);
   await page.waitForTimeout(3400);
   expect(await card.evaluate((el) => el.style.transform)).toBe(transform);
