@@ -61,7 +61,7 @@ export default function Atlas({ open, onClose, onNavigate }: { open: boolean; on
   const [active, setActive] = useState(0);
   // A click can precede this lazy module. Honor it once the dialog mounts.
   useEffect(() => {
-    if (open) dialog.current?.showModal();
+    if (open && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [open]);
   // The location indicator is only read in the map. Avoid measuring all
   // eight section bounds on every scroll while the dialog is closed.
