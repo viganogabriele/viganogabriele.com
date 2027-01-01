@@ -605,9 +605,9 @@ test("CV page keeps the document primary and gives mobile users a full-screen do
 
 test("home identity metadata and favicon are exact", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Gabriele Viganò");
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Gabriele Viganò");
-  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Gabriele Viganò");
+  await expect(page).toHaveTitle("Gabriele Viganò | Product & Operations");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Gabriele Viganò | Product & Operations");
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Gabriele Viganò | Product & Operations");
   const description = "I work on digital products, teams and events at PoliNetwork, build apps with AI coding agents, and study Computer Engineering at Politecnico di Milano.";
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
     await expect(page.locator(selector)).toHaveAttribute("content", description);
@@ -655,7 +655,7 @@ test("built route shells expose crawler-safe metadata, canonical URLs, and true 
     "Discordbot/2.0",
   ];
   const expected = [
-    { path: "/", title: "Gabriele Viganò", canonical: "https://www.viganogabriele.com/", type: "website" },
+    { path: "/", title: "Gabriele Viganò | Product & Operations", canonical: "https://www.viganogabriele.com/", type: "website" },
     { path: "/cv", title: "Gabriele Viganò | CV", canonical: "https://www.viganogabriele.com/cv", type: "website" },
     { path: "/notes/noticing-what-the-association-wasnt-using", title: "Noticing what the association wasn't using | Gabriele Viganò", canonical: "https://www.viganogabriele.com/notes/noticing-what-the-association-wasnt-using", type: "article" },
   ];
@@ -665,7 +665,7 @@ test("built route shells expose crawler-safe metadata, canonical URLs, and true 
       const response = await request.get(route.path, { headers: { "user-agent": userAgent } });
       expect(response.status(), `${route.path} for ${userAgent}`).toBe(200);
       const html = await response.text();
-      expect(html).toContain(`<title>${route.title}</title>`);
+      expect(html).toContain(`<title>${route.title.replace(/&/g, "&amp;")}</title>`);
       expect(html).toMatch(new RegExp(`<link rel="canonical" href="${route.canonical}"\\s*/?>`));
       expect(html).toMatch(new RegExp(`<meta property="og:type" content="${route.type}"\\s*/?>`));
       expect(html).toContain('content="https://www.viganogabriele.com/og-cover.jpg"');

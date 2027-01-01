@@ -6,7 +6,7 @@ export const site = {
   url: "https://www.viganogabriele.com",
   locale: "en_US",
   language: "en",
-  title: "Gabriele Viganò",
+  title: "Gabriele Viganò | Product & Operations",
   description: "I work on digital products, teams and events at PoliNetwork, build apps with AI coding agents, and study Computer Engineering at Politecnico di Milano.",
   socialImage: {
     path: "/og-cover.jpg",
