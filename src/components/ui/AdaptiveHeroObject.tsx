@@ -8,7 +8,7 @@ import { heroCopy } from "../../data/sections";
 import { HERO_PORTRAIT_MEDIA } from "../../lib/viewport";
 
 /**
- * The SYS portrait is 58kB that most visits never paint — SYS is off by
+ * The SYS portrait is about 50kB that most visits never paint — SYS is off by
  * default. Hold its source back until someone signals they want the mode,
  * using the same pointer/focus intent signal lib/routePrefetch uses for
  * routes, so the swap is still warm by the time the toggle is pressed.
@@ -58,7 +58,7 @@ function PortraitFallback({ systemActive }: { systemActive: boolean }) {
             Every source is gated on HERO_PORTRAIT_MEDIA, which mirrors the `hidden
             sm:block` on .hero-visual-frame in Hero.tsx. A phone paints none of
             this, but an <img src> inside a display:none subtree is still
-            fetched, so the photograph cost every mobile visit ~14kB to render
+            fetched, so the photograph would cost every mobile visit ~43kB to render
             nothing. With the source list empty below the breakpoint the <img>
             resolves to no candidate and asks for nothing; crossing the breakpoint makes
             the browser re-run selection and load it. */}
@@ -80,8 +80,8 @@ function PortraitFallback({ systemActive }: { systemActive: boolean }) {
           {systemPortraitArmed && <source media={HERO_PORTRAIT_MEDIA} srcSet={systemPhotoWebp} type="image/webp" />}
           <img
             alt=""
-            width="1254"
-            height="1254"
+            width="1200"
+            height="1200"
             decoding="async"
             fetchPriority="low"
             onLoad={() => setSystemPortraitReady(true)}
