@@ -49,7 +49,7 @@ export const activities: Activity[] = [
     title: "Teams, Events & Partnerships",
     role: "Events & Partnerships Lead, since November 2024",
     description:
-      "I rebuilt PoliNetwork's departments into four active teams, three of them almost from scratch, and chose and coached their leads. Many people joined through my LinkedIn outreach and interviews. Our 2026 welcome event passed 1,800 sign-ups.",
+      "I rebuilt PoliNetwork's departments into four active teams, three of them almost from zero, and chose and coached their leads. Many people joined through my LinkedIn outreach and interviews. Our 2026 welcome event passed 1,800 sign-ups.",
     tags: ["Recruitment", "Coaching", "Event ops", "Partnerships"],
     icon: Users,
     artifact: "community",

@@ -51,7 +51,7 @@ export const timelineItems: TimelineItem[] = [
     current: true,
   },
   {
-    year: "07/2022 – 09/2024",
+    year: "07/2022 – 07/2024",
     title: "Private tutoring, Modena",
     subtitle: "C & computer fundamentals",
     description: "While still in secondary school, I tutored three students in C and computer fundamentals. All three passed.",
