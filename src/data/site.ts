@@ -4,16 +4,16 @@ import { profile } from "./profile.ts";
 export const site = {
   name: "Gabriele Viganò",
   url: "https://www.viganogabriele.com",
-  locale: "en_US",
+  locale: "en_GB",
   language: "en",
-  title: "Gabriele Viganò",
-  description: "Computer Engineering student at Politecnico di Milano. PoliNetwork board member, product and QA owner, building self-hosted infrastructure and remote AI workflows.",
+  title: "Gabriele Viganò | Product & Operations",
+  description: "I work on digital products, teams and events at PoliNetwork, build apps with AI coding agents, and study Computer Engineering at Politecnico di Milano.",
   socialImage: {
     path: "/og-cover.jpg",
     width: 1200,
     height: 630,
     type: "image/jpeg",
-    alt: "Gabriele Viganò · infrastructure, front-end and product.",
+    alt: "Gabriele Viganò, Product and Operations in Milan. I look for what's missing and make it happen.",
   },
 } as const;
 
@@ -44,8 +44,8 @@ export const homeMetadata: PageMetadata = {
 };
 
 export const cvMetadata: PageMetadata = {
-  title: `${site.name} · CV`,
-  description: "CV of Gabriele Viganò: Computer Engineering at Politecnico di Milano, PoliNetwork board member and treasurer, product ownership, QA and self-hosted infrastructure.",
+  title: `${site.name} | CV`,
+  description: "CV of Gabriele Viganò: Computer Engineering at Politecnico di Milano, product, operations, events and partnerships at PoliNetwork, and apps built with AI coding agents.",
   path: "/cv",
   canonical: true,
   robots: "index, follow, max-image-preview:large",
@@ -94,12 +94,12 @@ export const websitePersonJsonLd = {
       url: pageUrl("/"),
       image: pageUrl(site.socialImage.path),
       description: site.description,
-      jobTitle: ["Computer Engineering Student", profile.currentRole],
+      jobTitle: ["Product & Operations at PoliNetwork", "Events & Partnerships Lead at PoliNetwork", "Computer Engineering Student"],
       affiliation: [
         { "@type": "CollegeOrUniversity", name: "Politecnico di Milano" },
         { "@type": "Organization", name: "PoliNetwork" },
       ],
-      knowsAbout: ["Self-hosted infrastructure", "Remote AI workflows", "Product ownership", "Quality assurance", "Front-end development"],
+      knowsAbout: ["Product management", "Operations", "Team building", "Event management", "UX and information architecture", "Directing AI coding agents", "Quality assurance", "Self-hosted infrastructure"],
       sameAs: [profile.github, profile.linkedIn],
     },
   ],

@@ -42,7 +42,7 @@ export function Notes() {
                 </div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-600">
                   <p>{note.date} / {note.readingTime}</p>
-                  <p className="mt-2 hidden text-zinc-500 md:block">{note.tags.join(" · ")}</p>
+                  <p className="mt-2 hidden text-zinc-500 md:block">{note.tags.join(" / ")}</p>
                 </div>
                 <span className="inline-flex min-h-11 items-center justify-end gap-2 font-mono text-[11px] uppercase tracking-[0.13em] text-zinc-500 transition-colors group-hover:text-accent">
                   <span>Read note</span>

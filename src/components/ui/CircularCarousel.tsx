@@ -94,6 +94,7 @@ export function CircularCarousel<T>({
     const radius = Math.min(ceiling, Math.max(compact ? 132 : 195, width * (compact ? 0.46 : 0.34))) * radiusScale;
     const depth = compact ? 76 : 96;
     const step = 360 / count;
+    const fadeEnd = count > 4 ? 0.5 : 0.35;
     let nearest = 0;
     let nearestDistance = Infinity;
     for (let index = 0; index < count; index += 1) {
@@ -112,9 +113,17 @@ export function CircularCarousel<T>({
       // Keep the front card on the text-rendering plane. It still reads as the
       // closest card because every other card moves back into negative Z, but
       // avoids the soft rasterisation some browsers apply to positive-Z text.
-      const z = (frontness - 1) * depth;
+      // The second term matters once neighbours sit closer than 90 degrees: they
+      // are still turned by rotateY, and without it their near edge crossed the
+      // front card's plane and painted over it.
+      const z = Math.min((frontness - 1) * depth, -Math.abs(Math.sin(radians)) * depth / 2);
       const scale = (compact ? 0.78 : 0.84) + frontness * (compact ? 0.22 : 0.16);
-      const opacity = (compact ? 0.18 : 0.28) + frontness * (compact ? 0.82 : 0.72);
+      // A card behind a neighbour shows its type through it. In a ring of four
+      // the side cards (frontness 0.5) are the neighbours, so only the back one
+      // fades. A larger ring has nearer neighbours, and its side cards are
+      // already covered, so the fade has to finish by the side position.
+      const backFade = Math.min(1, Math.max(0, (frontness - fadeEnd) / 0.15));
+      const opacity = ((compact ? 0.18 : 0.28) + frontness * (compact ? 0.82 : 0.72)) * backFade;
       const rotateY = -Math.sin(radians) * 20;
       card.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), -50%, ${z.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       card.style.opacity = opacity.toFixed(3);
@@ -125,7 +134,7 @@ export function CircularCarousel<T>({
       // card's whole subtree sixty times a second for nothing, and an attribute
       // write cannot be coalesced by the browser the way a transform can.
       const zIndex = index === selected ? 1000 : Math.round(frontness * 100) + (angle > 0 ? 1 : 0);
-      const interactive = frontness >= 0.1;
+      const interactive = frontness > fadeEnd + 0.01;
       const active = index === selected;
       const previous = written.current[index];
       if (!previous || previous.zIndex !== zIndex) card.style.zIndex = String(zIndex);

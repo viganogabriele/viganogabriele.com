@@ -74,7 +74,9 @@ function ProjectDetail({ project }: { project: ProjectItem }) {
             {project.stack.map((item) => <span key={item} className="border border-accent/30 bg-accent/[0.06] px-2 py-1">{item}</span>)}
           </div>
         </div>
-        {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="hover" className="inline-flex min-h-11 items-center gap-2 border border-white/[0.14] px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-blue-soft transition-colors hover:border-accent hover:bg-accent/[0.08] hover:text-white">Open on GitHub <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" /></a>}
+        <div className="flex flex-wrap gap-2 sm:justify-end">
+          {project.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" data-cursor="hover" className="inline-flex min-h-11 items-center gap-2 border border-white/[0.14] px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-blue-soft transition-colors hover:border-accent hover:bg-accent/[0.08] hover:text-white">{link.label} <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" /></a>)}
+        </div>
       </div>
     </m.article>
   );

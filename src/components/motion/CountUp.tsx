@@ -106,7 +106,7 @@ export function CountUp({
 
   return (
     <span ref={containerRef} className={cn("relative inline-block tabular-nums", className)}>
-      {/* Invisible twin reserves the final width from frame 0 (incl. comma at 1,000). */}
+      {/* Invisible twin reserves the final width from frame 0 (incl. comma at 1,800). */}
       <span aria-hidden="true" className="invisible print:hidden">{value}</span>
       {/* Animated overlay — absolutely positioned, contributes no layout width. */}
       <span ref={animatedRef} aria-hidden="true" className="absolute inset-0 print:hidden">

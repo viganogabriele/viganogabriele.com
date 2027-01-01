@@ -352,17 +352,9 @@ html[data-hero-reveal] .hero-wordmark-line + .hero-wordmark-line > span { animat
   object-position: 50% 12%;
 }
 
-/* Restored to the lighter crop: a later pass pushed this to translate(1%, -3%)
-   scale(1.25) to line the photo up scale-for-scale with the SYS render during
-   their cross-fade, but the heavier zoom cut off much more of the portrait and
-   read as off-centre. The SYS portrait (below) is untouched, so the two frames
-   won't match quite as precisely mid cross-fade — a smaller mismatch than a
-   portrait that looks cropped on every normal visit. */
-.hero-portrait--photo {
-  transform: translate(1%, -1%) scale(1.065);
-  transform-origin: 50% 50%;
-}
-
+/* Both frames come from the same photograph at the same size, so they share one
+   crop and the SYS cross-fade stays aligned. */
+.hero-portrait--photo,
 .hero-portrait--system {
   transform: scale(1.02);
   transform-origin: 50% 50%;

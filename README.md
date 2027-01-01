@@ -1,6 +1,6 @@
 # viganogabriele.com
 
-The personal website of [Gabriele Viganò](https://www.viganogabriele.com): a portfolio about product work, self-hosted infrastructure and the decisions behind both. It is designed as an instrument rather than a static résumé—direct, interactive and deliberately opinionated.
+The personal website of [Gabriele Viganò](https://www.viganogabriele.com): a portfolio about product and operations work, the tools shipped with AI agents, and the decisions behind both. It is designed as an instrument rather than a static résumé—direct, interactive and deliberately opinionated.
 
 The site pairs a cinematic landing page with selected work, a CV, field notes and a small SYS mode that exposes a different visual layer. Its technical direction is part of the portfolio: motion adapts to the device, touch and in-app browser fallbacks are treated as first-class paths, and the experience remains usable when motion is reduced or unavailable.
 

@@ -48,37 +48,38 @@ test("mobile navigation is keyboard-safe and anchors projects", async ({ page })
   await expect(page.locator("#projects")).toBeInViewport();
 });
 
-test("projects contain the four real case studies", async ({ page }) => {
+test("projects contain the eight real case studies", async ({ page }) => {
   await page.goto("/");
   const projectsCarousel = page.getByRole("region", { name: "Selected projects" });
-  await expect(projectsCarousel.locator("[data-carousel-card]")).toHaveCount(4);
-  await expect(page.locator("[data-project-detail]")).toContainText("Homelab & Remote Dev");
+  await expect(projectsCarousel.locator("[data-carousel-card]")).toHaveCount(8);
+  const detail = page.locator("[data-project-detail]");
+  await expect(detail).toContainText("Admin Dashboard");
   await projectsCarousel.getByRole("button", { name: "Show next project" }).click();
-  await expect(projectsCarousel.getByRole("button", { name: /Bring Interactive Portfolio project to the front/ })).toHaveAttribute("data-active", "true");
-  await expect(page.locator("[data-project-detail]")).toContainText("Interactive Portfolio");
-  await projectsCarousel.getByRole("button", { name: "Show next project" }).click();
-  await expect(page.locator("[data-project-detail]")).toContainText("Study Quest");
-  await projectsCarousel.getByRole("button", { name: "Show next project" }).click();
-  await expect(page.locator("[data-project-detail]")).toContainText("PoliNetwork Ecosystem");
+  await expect(projectsCarousel.getByRole("button", { name: /Bring polinetwork\.org Rebuild project to the front/ })).toHaveAttribute("data-active", "true");
+  for (const title of ["polinetwork.org Rebuild", "Classroom Finder", "vigab.cc", "Brain App & Second Brain", "Quadra", "Three Hackathons", "Homelab & Remote Dev"]) {
+    await expect(detail.getByRole("heading", { level: 3 })).toHaveText(title);
+    if (title === "Three Hackathons") await expect(detail.getByRole("link")).toHaveText(["Tesseract", "TicketBuddy", "StudyQuest"]);
+    if (title !== "Homelab & Remote Dev") await projectsCarousel.getByRole("button", { name: "Show next project" }).click();
+  }
   await expect(page.getByText("Next Build", { exact: false })).toHaveCount(0);
 });
 
 test("every carousel step counts when the presses overlap the animation", async ({ page }) => {
   await page.goto("/");
   const carousel = page.getByRole("region", { name: "Selected projects" });
-  await expect(carousel.locator("[data-carousel-card]")).toHaveCount(4);
+  await expect(carousel.locator("[data-carousel-card]")).toHaveCount(8);
   const next = carousel.getByRole("button", { name: "Show next project" });
   const position = carousel.locator(".circular-carousel__controls span");
-  await expect(position).toHaveText("01 / 04");
+  await expect(position).toHaveText("01 / 08");
 
   // Each press lands while the previous selection is still rotating. A press
   // swallowed here means a driver was left running behind the one that
   // replaced it and reset the selection underneath it.
-  for (const expected of ["02 / 04", "03 / 04", "04 / 04", "01 / 04"]) {
+  for (const expected of ["02 / 08", "03 / 08", "04 / 08", "05 / 08", "06 / 08", "07 / 08", "08 / 08", "01 / 08"]) {
     await next.click();
     await expect(position).toHaveText(expected);
   }
-  await expect(page.locator("[data-project-detail]")).toContainText("Homelab & Remote Dev");
+  await expect(page.locator("[data-project-detail]")).toContainText("Admin Dashboard");
 });
 
 test.describe("carousel card glow on touch", () => {
@@ -127,7 +128,7 @@ test("a mostly horizontal carousel drag locks the axis and blocks vertical scrol
   const carousel = page.getByRole("region", { name: "Selected projects" });
   await carousel.scrollIntoViewIfNeeded();
   const position = carousel.locator(".circular-carousel__controls span");
-  await expect(position).toHaveText("01 / 04");
+  await expect(position).toHaveText("01 / 08");
 
   // Dispatched, not real touch emulation (this project runs Chromium/Firefox/
   // WebKit without a `hasTouch` context), so this checks the same thing the
@@ -164,7 +165,7 @@ test("a mostly vertical drag on the carousel hands off to page scroll", async ({
   const carousel = page.getByRole("region", { name: "Selected projects" });
   await carousel.scrollIntoViewIfNeeded();
   const position = carousel.locator(".circular-carousel__controls span");
-  await expect(position).toHaveText("01 / 04");
+  await expect(position).toHaveText("01 / 08");
 
   const verticalPrevented = await carousel.evaluate((root) => {
     const box = root.getBoundingClientRect();
@@ -181,7 +182,7 @@ test("a mostly vertical drag on the carousel hands off to page scroll", async ({
     return prevented;
   });
   expect(verticalPrevented).toBe(false);
-  await expect(position).toHaveText("01 / 04");
+  await expect(position).toHaveText("01 / 08");
 });
 
 test("notes and certifications expose their destinations without relying on hover", async ({ page }) => {
@@ -217,10 +218,10 @@ test("skills carousel keeps a single readable active card and supports controls"
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   await page.getByRole("button", { name: "Show next skill group" }).click();
-  await expect(carousel.getByRole("button", { name: /Bring Infrastructure & self-hosting to the front/ })).toHaveAttribute("data-active", "true");
+  await expect(carousel.getByRole("button", { name: /Bring AI agents to the front/ })).toHaveAttribute("data-active", "true");
   await carousel.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(carousel.getByRole("button", { name: /Bring Product & collaboration to the front/ })).toHaveAttribute("data-active", "true");
+  await expect(carousel.getByRole("button", { name: /Bring Code & infrastructure to the front/ })).toHaveAttribute("data-active", "true");
 });
 
 test("skills carousel retains manual navigation with reduced motion", async ({ page }) => {
@@ -232,9 +233,9 @@ test("skills carousel retains manual navigation with reduced motion", async ({ p
   await expect(carousel).toBeVisible();
   await carousel.scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
-  await expect(carousel.getByRole("button", { name: /Bring Code & markup to the front/ })).toHaveAttribute("data-active", "true");
+  await expect(carousel.getByRole("button", { name: /Bring Product & design to the front/ })).toHaveAttribute("data-active", "true");
   await page.getByRole("button", { name: "Show next skill group" }).click();
-  await expect(carousel.getByRole("button", { name: /Bring Infrastructure & self-hosting to the front/ })).toHaveAttribute("data-active", "true");
+  await expect(carousel.getByRole("button", { name: /Bring AI agents to the front/ })).toHaveAttribute("data-active", "true");
   const marquee = page.locator(".tool-marquee");
   await marquee.scrollIntoViewIfNeeded();
   const track = marquee.locator(".logo-loop > div");
@@ -560,7 +561,7 @@ test("hero portrait stays crisp while scrolling and the surname keeps its accent
 test("hero makes Gabriele's current profile and contact path immediately available", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("#top");
-  await expect(hero.getByLabel("Professional profile")).toContainText("Board Member & Treasurer at PoliNetwork");
+  await expect(hero.getByLabel("Professional profile")).toContainText("Product & Operations | Events & Partnerships Lead at PoliNetwork");
   await expect(hero.getByLabel("Professional profile")).toContainText("Computer Engineering, Politecnico di Milano");
   await expect(hero).toContainText("Milan, Italy");
   await expect(hero.getByRole("link", { name: "Get in touch" })).toHaveAttribute("href", "mailto:info@viganogabriele.com");
@@ -571,7 +572,7 @@ test("hero makes Gabriele's current profile and contact path immediately availab
 test("CV page keeps the document primary and gives mobile users a full-screen document path", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/cv");
-  await expect(page).toHaveTitle("Gabriele Viganò · CV");
+  await expect(page).toHaveTitle("Gabriele Viganò | CV");
   await expect(page.getByRole("heading", { name: "Curriculum Vitae." })).toBeVisible();
   await expect(page.locator("#cv-title")).toHaveAttribute("data-split-text", "char");
   await expect(page.locator("#cv-title > span[aria-hidden]")).toHaveCount(17);
@@ -604,15 +605,15 @@ test("CV page keeps the document primary and gives mobile users a full-screen do
 
 test("home identity metadata and favicon are exact", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Gabriele Viganò");
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Gabriele Viganò");
-  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Gabriele Viganò");
-  const description = "Computer Engineering student at Politecnico di Milano. PoliNetwork board member, product and QA owner, building self-hosted infrastructure and remote AI workflows.";
+  await expect(page).toHaveTitle("Gabriele Viganò | Product & Operations");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Gabriele Viganò | Product & Operations");
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Gabriele Viganò | Product & Operations");
+  const description = "I work on digital products, teams and events at PoliNetwork, build apps with AI coding agents, and study Computer Engineering at Politecnico di Milano.";
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
     await expect(page.locator(selector)).toHaveAttribute("content", description);
   }
   const structuredData = JSON.parse(await page.locator('script[data-jsonld="website-person"]').innerText());
-  expect(structuredData["@graph"][1].jobTitle).toContain("Board Member & Treasurer at PoliNetwork");
+  expect(structuredData["@graph"][1].jobTitle).toEqual(["Product & Operations at PoliNetwork", "Events & Partnerships Lead at PoliNetwork", "Computer Engineering Student"]);
   await expect(page.locator('[data-prerendered="home"]')).toHaveCount(0);
   await expect(page.locator('link[rel="icon"][media="(prefers-color-scheme: dark)"]')).toHaveAttribute("href", /\/favicon-dark\.png/);
   await expect(page.locator('link[rel="icon"][media="(prefers-color-scheme: light)"]')).toHaveAttribute("href", /\/favicon-light\.png/);
@@ -632,9 +633,9 @@ test("home serves current profile, projects and note links without JavaScript", 
     await page.goto("/");
     const home = page.locator('[data-prerendered="home"]');
     await expect(home.getByRole("heading", { level: 1 })).toHaveText("Gabriele Viganò");
-    await expect(home).toContainText("Board Member & Treasurer at PoliNetwork");
-    await expect(home).toContainText("Claude Code and Codex live on a VPS");
-    await expect(home.getByRole("heading", { level: 3 })).toHaveText(["Homelab & Remote Dev", "Interactive Portfolio", "Study Quest", "PoliNetwork Ecosystem"]);
+    await expect(home).toContainText("Product & Operations | Events & Partnerships Lead at PoliNetwork");
+    await expect(home).toContainText("I keep my project notes in Git");
+    await expect(home.getByRole("heading", { level: 3 })).toHaveText(["Admin Dashboard", "polinetwork.org Rebuild", "Classroom Finder", "vigab.cc", "Brain App & Second Brain", "Quadra", "Three Hackathons", "Homelab & Remote Dev"]);
     await expect(home.locator('a[href*="/notes/"]')).toHaveCount(4);
     const noteLink = home.locator('a[href*="/notes/"]').first();
     await noteLink.click();
@@ -654,8 +655,8 @@ test("built route shells expose crawler-safe metadata, canonical URLs, and true 
     "Discordbot/2.0",
   ];
   const expected = [
-    { path: "/", title: "Gabriele Viganò", canonical: "https://www.viganogabriele.com/", type: "website" },
-    { path: "/cv", title: "Gabriele Viganò · CV", canonical: "https://www.viganogabriele.com/cv", type: "website" },
+    { path: "/", title: "Gabriele Viganò | Product & Operations", canonical: "https://www.viganogabriele.com/", type: "website" },
+    { path: "/cv", title: "Gabriele Viganò | CV", canonical: "https://www.viganogabriele.com/cv", type: "website" },
     { path: "/notes/noticing-what-the-association-wasnt-using", title: "Noticing what the association wasn't using | Gabriele Viganò", canonical: "https://www.viganogabriele.com/notes/noticing-what-the-association-wasnt-using", type: "article" },
   ];
 
@@ -664,13 +665,13 @@ test("built route shells expose crawler-safe metadata, canonical URLs, and true 
       const response = await request.get(route.path, { headers: { "user-agent": userAgent } });
       expect(response.status(), `${route.path} for ${userAgent}`).toBe(200);
       const html = await response.text();
-      expect(html).toContain(`<title>${route.title}</title>`);
+      expect(html).toContain(`<title>${route.title.replace(/&/g, "&amp;")}</title>`);
       expect(html).toMatch(new RegExp(`<link rel="canonical" href="${route.canonical}"\\s*/?>`));
       expect(html).toMatch(new RegExp(`<meta property="og:type" content="${route.type}"\\s*/?>`));
       expect(html).toContain('content="https://www.viganogabriele.com/og-cover.jpg"');
       expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
       if (route.path === "/") {
-        expect(html).toContain('content="Computer Engineering student at Politecnico di Milano. PoliNetwork board member, product and QA owner, building self-hosted infrastructure and remote AI workflows."');
+        expect(html).toContain('content="I work on digital products, teams and events at PoliNetwork, build apps with AI coding agents, and study Computer Engineering at Politecnico di Milano."');
         expect(html).toContain('<main data-prerendered="home">');
       } else {
         expect(html).not.toContain('data-prerendered="home"');
@@ -1408,7 +1409,7 @@ test("capability selection follows scrolling and the journey axis stays aligned"
     await expect(expertise.locator('.expertise-item[data-active="true"]')).toHaveAttribute("data-index", String(index));
     await expect(expertise.locator(".capability-legend-row").nth(index)).toHaveAttribute("data-active", "true");
   }
-  await expertise.getByRole("button", { name: /AI-Assisted Development/ }).click();
+  await expertise.getByRole("button", { name: /Shipping with AI Agents/ }).click();
   await expect(rows.nth(1)).toHaveAttribute("data-active", "true");
   await page.locator("[data-journey-rail]").scrollIntoViewIfNeeded();
   const alignment = await page.evaluate(() => {
@@ -1961,7 +1962,7 @@ test("reduced motion preserves content and accessibility", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator("[data-preloader]")).toHaveCount(0);
-  await expect(page.getByText("I run my own infrastructure", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("I look for what's missing", { exact: false }).first()).toBeVisible();
   const system = page.getByRole("button", { name: "Toggle system mode" });
   await system.click();
   await expect(system).toHaveAttribute("aria-pressed", "true");
@@ -2052,7 +2053,7 @@ test("count-up stats animate to their final values after scroll-in", async ({ pa
 
   // sr-only spans hold the exact final string for each animated count
   const srValues = await page.locator(".proof-grid .sr-only").allTextContents();
-  expect(srValues).toEqual(["16TB", "500+", "1,000"]);
+  expect(srValues).toEqual(["500+", "100+", "1,800+"]);
 
   // Non-numeric "Education" is rendered as plain text — no sr-only wrapper
   await expect(page.locator(".proof-grid").getByText("Education")).toBeVisible();
@@ -2067,7 +2068,7 @@ test("count-up does not replay when scrolled away and back", async ({ page }) =>
   await page.locator(".proof-grid").scrollIntoViewIfNeeded();
   await page.waitForTimeout(2200);
   const after = await page.locator(".proof-grid .sr-only").allTextContents();
-  expect(after).toEqual(["16TB", "500+", "1,000"]);
+  expect(after).toEqual(["500+", "100+", "1,800+"]);
 
   // Scroll away and back
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "auto" }));
@@ -2076,7 +2077,7 @@ test("count-up does not replay when scrolled away and back", async ({ page }) =>
   await page.waitForTimeout(300); // No replay — values should still be final immediately
 
   const recheck = await page.locator(".proof-grid .sr-only").allTextContents();
-  expect(recheck).toEqual(["16TB", "500+", "1,000"]);
+  expect(recheck).toEqual(["500+", "100+", "1,800+"]);
 });
 
 test("count-up renders final values immediately with reduced motion", async ({ page }) => {
@@ -2087,7 +2088,7 @@ test("count-up renders final values immediately with reduced motion", async ({ p
 
   await page.locator(".proof-grid").scrollIntoViewIfNeeded();
   // With reduced motion, CountUp renders a plain span — no animation, no sr-only
-  await expect(page.locator(".proof-grid").getByText("16TB")).toBeVisible();
+  await expect(page.locator(".proof-grid").getByText("100+")).toBeVisible();
   await expect(page.locator(".proof-grid").getByText("500+")).toBeVisible();
   await expect(page.locator(".proof-grid").getByText("Education")).toBeVisible();
   expect(await page.locator(".proof-grid .sr-only").count()).toBe(0);

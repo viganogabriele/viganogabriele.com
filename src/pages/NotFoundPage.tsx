@@ -72,7 +72,7 @@ export function NotFoundPage() {
         </section>
 
         <footer className="not-found-footer relative z-10 flex min-w-0 flex-wrap justify-between gap-3 border-t border-white/[0.09] pt-4 font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-600 sm:pt-5">
-          <span>Gabriele Viganò · Milan, IT</span>
+          <span>Gabriele Viganò / Milan, IT</span>
           <span>Route recovery / ready</span>
         </footer>
       </main>
