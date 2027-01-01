@@ -17,9 +17,9 @@ export const activities: Activity[] = [
   {
     index: "01",
     title: "Product & Operations",
-    role: "PoliNetwork's dashboard, website and tools",
+    role: "PoliNetwork's website, dashboard and student tools",
     description:
-      "I often use the tools I help design. For the admin dashboard, that means working out who can view or edit a member's record, writing the requirements and testing each role. I save new requests for the next release.",
+      "Most of my ideas come from running PoliNetwork's processes myself and noticing what slows us down. I design the solution and write the requirements, then guide the developers or build it with AI coding agents. Before it ships, I test it the way a user would.",
     tags: ["PRDs", "Scoping", "Information architecture", "QA"],
     icon: ClipboardCheck,
     artifact: "quality",
@@ -27,7 +27,7 @@ export const activities: Activity[] = [
   {
     index: "02",
     title: "Shipping with AI Agents",
-    role: "80+ pull requests merged at PoliNetwork",
+    role: "100+ pull requests merged at PoliNetwork",
     description:
       "I give Claude Code and Codex small tasks with clear requirements. They open pull requests, I test the changes as a user and ask for fixes, and developers review the code. I run both agents on a remote server so I can check in from my phone.",
     tags: ["Claude Code", "Codex", "MCP", "Verification"],
@@ -37,9 +37,9 @@ export const activities: Activity[] = [
   {
     index: "03",
     title: "Design Direction & UX",
-    role: "10 designers on the polinetwork.org rebuild",
+    role: "UI/UX lead of the new polinetwork.org",
     description:
-      "I took my first paid graphic design jobs at 14. For polinetwork.org, I organised design work across a team of ten and reviewed layouts in Figma. On this site, I designed the layout and motion and checked each screen against the design.",
+      "I took my first paid graphic design jobs at 14. For polinetwork.org, I set the visual direction, assigned the work to the designers and corrected the layouts in Figma. I also designed this site, from the visual identity to the motion.",
     tags: ["Figma", "UX", "Design review", "Motion design"],
     icon: PenTool,
     artifact: "interface",
@@ -49,7 +49,7 @@ export const activities: Activity[] = [
     title: "Teams, Events & Partnerships",
     role: "Events & Partnerships Lead, since November 2024",
     description:
-      "I reorganised PoliNetwork's departments into four teams and coordinated more than 40 volunteers. I recruited many of them through LinkedIn. Today I manage partnerships with companies and student associations. Our 2026 welcome event drew over 1,800 sign-ups.",
+      "I rebuilt PoliNetwork's departments into four active teams, three of them almost from zero, and chose and coached their leads. Many people joined through my LinkedIn outreach and interviews. Our 2026 welcome event passed 1,800 sign-ups.",
     tags: ["Recruitment", "Coaching", "Event ops", "Partnerships"],
     icon: Users,
     artifact: "community",

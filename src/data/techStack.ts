@@ -7,7 +7,7 @@ export interface ToolGroup {
 export const toolGroups: ToolGroup[] = [
   {
     label: "Product & design",
-    description: "I write product requirements, review layouts in Figma and test each feature against the original brief.",
+    description: "I write product requirements, direct the design in Figma and test each feature against the original brief.",
     tools: ["PRDs & roadmaps", "UX & information architecture", "Figma", "QA"],
   },
   {
@@ -22,7 +22,7 @@ export const toolGroups: ToolGroup[] = [
   },
   {
     label: "People",
-    description: "I interviewed more than 40 volunteers in Italian and English and chaired meetings of around 50 members.",
+    description: "I interview candidates in Italian and English, coach team leads and have chaired several assemblies of around 50 people.",
     tools: ["Recruiting & interviews", "Coaching team leads", "Chairing assemblies", "Public speaking"],
   },
 ];

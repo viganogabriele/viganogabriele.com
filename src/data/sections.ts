@@ -14,14 +14,14 @@ export const aboutSection = {
     title: "It started with\na meetup.",
   } satisfies SectionHeaderCopy,
   body:
-    "On my second day at Politecnico di Milano, I asked if I could organise a meetup for first-year students. Around 150 to 200 people showed up. Today I lead events and partnerships at PoliNetwork, an independent student network. I also work on the tools our volunteers use to manage memberships, track dues and keep hundreds of group chats organised.",
+    "On my second day at Politecnico di Milano, I organised a meetup for Computer Engineering first-years like me. About 150 people showed up. Two months later I was elected to the board of PoliNetwork, an independent student network. I rebuilt its teams and started working on its website, dashboard and student tools. Today I coordinate a network of 180+ people and lead events and partnerships.",
   curiosity: {
     label: "Current curiosity",
     text: "How much context does a coding agent need? I keep my project notes in Git and use an index to point each agent to the files it needs for a task.",
   },
   stats: [
     { value: "500+", label: "Telegram and WhatsApp groups at PoliNetwork" },
-    { value: "80+", label: "AI-assisted pull requests merged at PoliNetwork" },
+    { value: "100+", label: "AI-assisted pull requests merged at PoliNetwork" },
     { value: "1,800+", label: "sign-ups for our 2026 welcome event" },
     { value: "Education", label: "Computer Engineering at Politecnico di Milano", link: "https://www.polimi.it/en" },
   ] as Array<{ value: string; label: string; link?: string }>,
@@ -68,8 +68,8 @@ export const certificationsSection = {
 };
 
 export const heroCopy = {
-  summary: "I decide what's worth building at PoliNetwork, then work with developers and AI agents to ship it.",
-  portraitLabel: { idle: "PORTRAIT · ENTER SYS", active: "SYS PORTRAIT · TAP TO EXIT" },
+  summary: "I look for what's missing and make it happen: digital products, events and the teams behind them.",
+  portraitLabel: { idle: "PORTRAIT / ENTER SYS", active: "SYS PORTRAIT / TAP TO EXIT" },
 };
 
 export const cvPageCopy = {

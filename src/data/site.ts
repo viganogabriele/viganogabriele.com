@@ -7,13 +7,13 @@ export const site = {
   locale: "en_US",
   language: "en",
   title: "Gabriele Viganò",
-  description: "I lead events and partnerships at PoliNetwork, build tools with developers and AI agents, and study Computer Engineering at Politecnico di Milano.",
+  description: "I work on digital products, teams and events at PoliNetwork, build apps with AI coding agents, and study Computer Engineering at Politecnico di Milano.",
   socialImage: {
     path: "/og-cover.jpg",
     width: 1200,
     height: 630,
     type: "image/jpeg",
-    alt: "Gabriele Viganò · Product and operations in Milan · Working with developers and AI agents.",
+    alt: "Gabriele Viganò, Product and Operations in Milan. I look for what's missing and make it happen.",
   },
 } as const;
 
@@ -44,8 +44,8 @@ export const homeMetadata: PageMetadata = {
 };
 
 export const cvMetadata: PageMetadata = {
-  title: `${site.name} · CV`,
-  description: "CV of Gabriele Viganò: Computer Engineering at Politecnico di Milano, events, partnerships, product and operations at PoliNetwork, and projects shipped with AI coding agents.",
+  title: `${site.name} | CV`,
+  description: "CV of Gabriele Viganò: Computer Engineering at Politecnico di Milano, product, operations, events and partnerships at PoliNetwork, and apps built with AI coding agents.",
   path: "/cv",
   canonical: true,
   robots: "index, follow, max-image-preview:large",

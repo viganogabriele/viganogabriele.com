@@ -124,7 +124,7 @@ function homeBody() {
     `<p>${escapeHtml(aboutSection.curiosity.text)}</p>`,
     `<h2>Selected work</h2>${work}`,
     `<h2>Field notes</h2><ul>${articles}</ul>`,
-    `<p><a href="/cv">Curriculum vitae</a> · <a href="mailto:${profile.email}">Contact</a></p>`,
+    `<p><a href="/cv">Curriculum vitae</a> | <a href="mailto:${profile.email}">Contact</a></p>`,
     "</main></noscript>",
   ].join("");
 }

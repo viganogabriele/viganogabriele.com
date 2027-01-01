@@ -26,7 +26,7 @@ export function CertRow({ certification, index }: { certification: Certification
           {certification.title}
         </span>
         <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 sm:mt-0 sm:text-right">
-          {certification.issuer} · {certification.year}
+          {certification.issuer} / {certification.year}
         </span>
       </div>
       <span className="flex items-center gap-2 justify-self-end font-mono text-[11px] uppercase tracking-[0.14em] text-accent/80">

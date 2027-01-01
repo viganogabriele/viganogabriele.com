@@ -1,4 +1,4 @@
-import { Code2, GraduationCap, Landmark, Network, Server } from "lucide-react";
+import { CalendarDays, Code2, GraduationCap, Landmark, Network, Server } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export interface TimelineItem {
@@ -20,18 +20,26 @@ export const timelineItems: TimelineItem[] = [
     current: true,
   },
   {
-    year: "11/2024 – PRESENT",
-    title: "PoliNetwork",
-    subtitle: "Events & Partnerships Lead · Product & Operations",
-    description: "I started by organising student events. I later took on the website rebuild, the admin dashboard and other internal tools.",
+    year: "09/2025 – PRESENT",
+    title: "PoliNetwork, product",
+    subtitle: "Product & Operations",
+    description: "I rebuilt the teams and coordinate the network's 180+ people. I also work on the website, the admin dashboard and the classroom finder, from the first idea to release.",
     icon: Network,
     current: true,
   },
   {
+    year: "11/2024 – PRESENT",
+    title: "PoliNetwork, events",
+    subtitle: "Events & Partnerships Lead",
+    description: "The first meetup grew to about 1,000 first-years in 2025 and 1,800+ sign-ups in 2026. I also set up a partnership with University Network, with stands at two festivals.",
+    icon: CalendarDays,
+    current: true,
+  },
+  {
     year: "11/2024 – 11/2026",
-    title: "PoliNetwork, board of directors",
-    subtitle: "Elected board member & treasurer",
-    description: "Members elected me two months into my first year. Over the next two years, I prepared the budget, managed membership dues and chaired the members' assembly.",
+    title: "PoliNetwork, board",
+    subtitle: "Board Member & Treasurer",
+    description: "Members elected me to the 7-person board two months after I started university. I prepared the annual budget, managed dues and compliance, helped write internal regulations and chaired several 50-person assemblies.",
     icon: Landmark,
   },
   {

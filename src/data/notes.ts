@@ -2,9 +2,9 @@ import { noteIndex } from "./noteIndex.ts";
 
 const bodies = {
   "noticing-what-the-association-wasnt-using": [
-    "On my second day at Politecnico, I asked the older members of PoliNetwork if I could organise a meetup for first-year Computer Engineering students. I sent out a Google Calendar invitation. Somewhere between 150 and 200 people showed up. It made me wonder what else we could do beyond the group chats.",
+    "On my second day at Politecnico, I asked the older members of PoliNetwork if I could organise a meetup for first-year Computer Engineering students. I sent out a Google Calendar invitation. About 150 people showed up. It made me wonder what else we could do beyond the group chats.",
     "The next year I opened the event to all first-year students and partnered with a pizzeria near Piazza Leonardo. Roughly a thousand people came. The queue stretched down the street. I was still organising almost everything alone, and I knew I couldn't keep doing it that way.",
-    "I put together a team. We ran two smaller events that year, with 418 and 685 sign-ups. We found a second venue partner and started asking people for feedback after each event. I also arranged a stand at University Network's student festival and invited four other associations to join us. I still worried that nobody would show up, but at least I had a team to plan the next one with.",
+    "I put together a team. We ran two smaller events that year, each with several hundred sign-ups. We found a second venue partner and started asking people for feedback after each event. I also arranged a stand at University Network's student festival and invited four other associations to join us. I still worried that nobody would show up, but at least I had a team to plan the next one with.",
   ],
   "the-prompt-was-never-the-hard-part": [
     "When I rebuilt this site, I started with screenshots. I picked out details I liked about the typography, layout and motion. I asked a model to describe the details I wanted to keep, then used a separate session to turn those descriptions into instructions for a prototype.",
