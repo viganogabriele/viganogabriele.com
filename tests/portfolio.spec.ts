@@ -613,7 +613,7 @@ test("home identity metadata and favicon are exact", async ({ page }) => {
     await expect(page.locator(selector)).toHaveAttribute("content", description);
   }
   const structuredData = JSON.parse(await page.locator('script[data-jsonld="website-person"]').innerText());
-  expect(structuredData["@graph"][1].jobTitle).toContain("Product & Operations | Events & Partnerships Lead at PoliNetwork");
+  expect(structuredData["@graph"][1].jobTitle).toEqual(["Product & Operations at PoliNetwork", "Events & Partnerships Lead at PoliNetwork", "Computer Engineering Student"]);
   await expect(page.locator('[data-prerendered="home"]')).toHaveCount(0);
   await expect(page.locator('link[rel="icon"][media="(prefers-color-scheme: dark)"]')).toHaveAttribute("href", /\/favicon-dark\.png/);
   await expect(page.locator('link[rel="icon"][media="(prefers-color-scheme: light)"]')).toHaveAttribute("href", /\/favicon-light\.png/);
