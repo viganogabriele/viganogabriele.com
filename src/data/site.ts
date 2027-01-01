@@ -4,7 +4,7 @@ import { profile } from "./profile.ts";
 export const site = {
   name: "Gabriele Viganò",
   url: "https://www.viganogabriele.com",
-  locale: "en_US",
+  locale: "en_GB",
   language: "en",
   title: "Gabriele Viganò | Product & Operations",
   description: "I work on digital products, teams and events at PoliNetwork, build apps with AI coding agents, and study Computer Engineering at Politecnico di Milano.",
